@@ -47,6 +47,16 @@ Nur wenn das Skript nicht ausgeführt werden kann (z. B. lokal ohne Playwright) 
 ## Schritt 3: Ausgabe (Deutsch)
 Tabelle aller geprüften Kombinationen: Anreise | Abreise | günstigste Kategorie | Angebot/Verpflegung | Gesamtpreis (2 Erwachsene, 2 Nächte) | Preis pro Nacht | Stornofrist, oder „nicht buchbar“ (Montag: „Ruhetag“). Darunter eine Zeile mit dem günstigsten Treffer, oder „Im Zeitraum TT.MM.JJJJ bis TT.MM.JJJJ aktuell nichts buchbar“, dazu falls vorhanden der nächste buchbare Anreisetag. Datum und Uhrzeit der Prüfung (deutsche Zeit) nennen und vermerken, dass nichts gebucht wurde.
 
+## Schritt 4: Benachrichtigung an das Handy (immer)
+Ausdrücklicher Wunsch des Nutzers: Nach jeder Prüfung, auch als geplante Aufgabe, zum Schluss eine Push-Benachrichtigung an die Claude-App auf dem Handy senden.
+- Werkzeug: `PushNotification` mit `status: "proactive"`. Ist es nicht direkt verfügbar, vorher per ToolSearch mit `select:PushNotification` laden.
+- Nachricht: eine Zeile, unter 200 Zeichen, ohne Markdown, mit dem Ergebnis, z. B.
+  - „Mawell-Check erledigt: 03.–10.01.2027 nichts buchbar, nächster Anreisetag 13.01.“
+  - „Mawell-Check erledigt: buchbar 13.–15.01.2027 ab 840 €“
+  - „Mawell-Check fehlgeschlagen: <kurzer Grund>“
+- Immer senden: auch wenn nichts buchbar ist und auch bei einem Fehler. Jedes Ergebnis gilt als mitteilenswert.
+- Wird die Nachricht nicht zugestellt (das Werkzeug meldet „nicht gesendet“), dies in der Ausgabe kurz vermerken.
+
 ## Referenzwerte (Stand Dezember 2026)
 - 3. bis 8.1.2027 als Anreisetage: alle „Nicht buchbar“ (4.1. Ruhetag). Nächster buchbarer Anreisetag: 13.1.2027 (ab 420 € pro Nacht).
 - Testlauf 13.–15.1.2027: Zimmer Hohenlohe und Barrierefreies Zimmer je 840 €, Angebot „Vital Auszeit“, 3/4-Pension, kostenlos stornierbar bis 29.12.2026.
